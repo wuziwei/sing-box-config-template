@@ -30,18 +30,19 @@ jobs:
           sudo mv sing-box /usr/local/bin/
           sing-box version
 
-      - name: Build and filter Google ruleset
+      - name: Build and filter Google & Adlite rulesets
         run: |
           python scripts/build_rules.py
+          python scripts/build_adlite.py
 
       - name: Commit and push if changed
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add rules/google.json rules/google.srs
+          git add rules/google.json rules/google.srs rules/adlite.json rules/adlite.srs
           if git diff --staged --quiet; then
-            echo "No changes detected in Google ruleset."
+            echo "No changes detected in rulesets."
           else
-            git commit -m "chore(rules): auto-sync google ruleset from upstream [skip ci]"
+            git commit -m "chore(rules): auto-sync google & adlite rulesets from upstream [skip ci]"
             git push
           fi
