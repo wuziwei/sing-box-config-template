@@ -56,3 +56,10 @@
      -  tailscale (on demand)
      -  Bridge on pre-match
      -  Sing-box api & clash api
+
+## Verify WebRTC leak protection（验证 WebRTC 防泄漏是否生效）
+
+After connecting, open a WebRTC leak test in the browser and confirm that no ICE candidate shows your real public IP（连接后用浏览器做一次 WebRTC 泄漏测试，确认 ICE 候选中没有出现真实公网 IP）:
+
+- [BrowserLeaks WebRTC](https://browserleaks.com/webrtc) - shows every ICE candidate the browser exposes.
+- [VPN Leak Guard](https://chromewebstore.google.com/detail/dlpikagegmmcphbaalmcedldgpnononn?utm_source=github&utm_medium=sing-box-config-template) - Chrome extension that runs the WebRTC, DNS and IP checks from the toolbar and can block WebRTC non-proxied UDP in Chrome. Free test, optional paid tier.
